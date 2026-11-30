@@ -1,18 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Instagram, Mail, Phone, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, Mail, Linkedin } from 'lucide-react';
 import SEOHead from '../seo/SEOHead';
 import {
-  personSchema,
-  aboutPageSchema,
+  profilePageSchema,
   breadcrumbSchema,
   SITE_URL,
   AUTHOR_EMAIL,
-  AUTHOR_PHONE,
   AUTHOR_INSTAGRAM,
   AUTHOR_LINKEDIN,
   AUTHOR_GITHUB,
+  AUTHOR_ABOUTME,
+  AUTHOR_PORTFOLIO,
 } from '../seo/schemas';
 
 const SKILLS = [
@@ -29,29 +29,29 @@ const SKILLS = [
 const About: React.FC = () => (
   <main className="pt-24 pb-20 min-h-screen">
     <SEOHead
-      title="About Mohamed Mydeen Shahabudeen — Full Stack Developer & Aspiring AI Engineer"
-      description="Learn about Mohamed Mydeen Shahabudeen, a Full Stack Developer pursuing a B.Tech in Computer Science and Business Systems, with an interest in AI engineering."
+      title="Mohamed Mydeen Shahabudeen M – Biography, Education & Software Developer"
+      description="Discover Mohamed Mydeen Shahabudeen M (Mohamed Mydeen / Ukasha), a Software Developer, Full Stack Developer, and B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College (expected graduation: 2027)."
       canonical={`${SITE_URL}/about`}
       ogType="profile"
+      ogImageAlt="Mohamed Mydeen Shahabudeen M — Software Developer and Full Stack Developer"
       schema={[
-        personSchema(),
-        aboutPageSchema(
-          `${SITE_URL}/about`,
-          'About Mohamed Mydeen Shahabudeen',
-          'Profile and biography of Mohamed Mydeen Shahabudeen, a Full Stack Developer and aspiring AI engineer.',
+        profilePageSchema(
+          'about',
+          'Mohamed Mydeen Shahabudeen M – Biography, Education & Software Developer',
+          'Official biography, academic background, technical skills, projects, and achievements of Mohamed Mydeen Shahabudeen M (Mohamed Mydeen).',
         ),
         breadcrumbSchema([
-          { name: 'Home', url: SITE_URL },
+          { name: 'Home', url: `${SITE_URL}/` },
           { name: 'About', url: `${SITE_URL}/about` },
         ]),
       ]}
-      keywords="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Mohamed Ukasha, Full Stack Developer, AI Engineer, Computer Science and Business Systems, FXEC, React, FastAPI, Mydeen AI"
+      keywords="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Mohamed Mydeen Shahabudeen M, Mohamed Ukasha, Software Developer, Full Stack Developer, Aspiring AI Engineer, Computer Science and Business Systems, Francis Xavier Engineering College, FXEC, Tirunelveli, Mydeen AI"
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mb-16"
@@ -60,7 +60,7 @@ const About: React.FC = () => (
           {/* Avatar */}
           <div className="relative flex-shrink-0">
             <div className="w-24 h-24 rounded-3xl overflow-hidden border border-slate-200/60 dark:border-white/10 shadow-xl shadow-indigo-200/20 dark:shadow-black/40 bg-slate-50 dark:bg-ink-900">
-              <img src="/my-photo.png" alt="Mohamed Mydeen" className="w-full h-full object-cover" />
+              <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen M — Software Developer" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-lg bg-emerald-400 border-2 border-white dark:border-ink-950 shadow-sm flex items-center justify-center">
               <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -68,14 +68,25 @@ const About: React.FC = () => (
           </div>
 
           <div>
-            <p className="text-[11px] font-bold text-indigo-500 uppercase tracking-widest mb-2">About Me</p>
+            <p className="text-[11px] font-bold text-indigo-500 uppercase tracking-widest mb-2">Official Biography</p>
             <h1 className="font-display font-bold text-4xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
-              Mohamed Mydeen<br />Shahabudeen
+              Mohamed Mydeen<br />Shahabudeen M
             </h1>
-            <p className="text-[15px] text-indigo-600 dark:text-indigo-400 font-semibold mb-4">
-              Full Stack & AI Engineer · BTech Computer Science
+            <p className="text-[15px] text-indigo-600 dark:text-indigo-400 font-semibold mb-1.5">
+              Software Developer · Full Stack Developer · Aspiring AI Engineer
+            </p>
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 mb-4">
+              Preferred display name: <strong className="text-slate-700 dark:text-slate-300">Mohamed Mydeen (Ukasha)</strong> · B.Tech CSBS Student, Francis Xavier Engineering College (Expected Graduation: 2027)
             </p>
             <div className="flex flex-wrap gap-2.5">
+              <a
+                href={AUTHOR_PORTFOLIO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[12px] font-semibold hover:bg-indigo-700 transition-colors"
+              >
+                Portfolio <ArrowUpRight size={12} />
+              </a>
               <a
                 href={AUTHOR_GITHUB}
                 target="_blank"
@@ -83,6 +94,14 @@ const About: React.FC = () => (
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[12px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 transition-colors"
               >
                 <Github size={13} /> GitHub
+              </a>
+              <a
+                href={AUTHOR_LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-sky-200 dark:border-sky-500/20 text-sky-600 dark:text-sky-400 bg-sky-50/50 dark:bg-sky-950/20 text-[12px] font-semibold hover:bg-sky-100/60 dark:hover:bg-sky-950/40 transition-colors"
+              >
+                <Linkedin size={13} /> LinkedIn
               </a>
               <a
                 href={AUTHOR_INSTAGRAM}
@@ -99,12 +118,6 @@ const About: React.FC = () => (
                 <Mail size={13} /> Email
               </a>
               <a
-                href={`tel:${AUTHOR_PHONE.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20 text-[12px] font-semibold hover:bg-emerald-100/60 dark:hover:bg-emerald-950/40 transition-colors"
-              >
-                <Phone size={13} /> Phone
-              </a>
-              <a
                 href="https://mydeenai.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -117,7 +130,26 @@ const About: React.FC = () => (
         </div>
       </motion.div>
 
-      {/* Biography - The Journey of Transformation */}
+      {/* Who is Mohamed Mydeen? */}
+      <motion.section
+        initial={false}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-14"
+      >
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-4 tracking-tight">Who is Mohamed Mydeen?</h2>
+        <div className="space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
+          <p>
+            <strong className="text-slate-900 dark:text-white font-semibold">Mohamed Mydeen Shahabudeen M</strong> (preferred display name: <strong className="text-slate-900 dark:text-white font-semibold">Mohamed Mydeen (Ukasha)</strong>) is a Software Developer, Full Stack Developer, and aspiring AI Engineer. He is a B.Tech Computer Science and Business Systems (CSBS) student at Francis Xavier Engineering College, with expected graduation in 2027.
+          </p>
+          <p>
+            He builds web applications, AI-powered tools, and backend systems, and publishes technical engineering articles on <Link to="/" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Mydeen Dev</Link> alongside his <a href={AUTHOR_PORTFOLIO} target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">official portfolio</a>.
+          </p>
+        </div>
+      </motion.section>
+
+      {/* Personal Background & Early Life */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +157,7 @@ const About: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="mb-14"
       >
-        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Biography</h2>
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Personal Background &amp; Early Life</h2>
         
         <div className="space-y-6 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85] text-justify">
           <p>
@@ -239,7 +271,7 @@ const About: React.FC = () => (
         </div>
       </motion.section>
 
-      {/* Best Student Award Detail */}
+      {/* Awards and Achievements */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -247,7 +279,7 @@ const About: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="mb-14"
       >
-        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-5 tracking-tight">Best Student of the Year (2022–2023)</h2>
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-5 tracking-tight">Awards &amp; Achievements — Best Student of the Year (2022–2023)</h2>
         <div className="space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
           <p>
             One of the proudest recognitions in my student life was being awarded Best Student of the Year (2022–2023).
@@ -261,7 +293,7 @@ const About: React.FC = () => (
         </div>
       </motion.section>
 
-      {/* Academic & Professional Journey */}
+      {/* Academic Background & Educational Institution */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -269,10 +301,10 @@ const About: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="mb-14"
       >
-        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-5 tracking-tight">Present Day</h2>
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-5 tracking-tight">Academic Background &amp; Educational Institution</h2>
         <div className="space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
           <p>
-            Continuing my educational journey, I joined the college I had genuinely hoped to study in — Francis Xavier Engineering College, where I am currently pursuing a B.Tech in Computer Science and Business Systems.
+            Continuing my educational journey, I joined <strong className="text-slate-900 dark:text-white font-semibold">Francis Xavier Engineering College (FXEC)</strong> in Tirunelveli, Tamil Nadu, where I am currently a <strong className="text-slate-900 dark:text-white font-semibold">B.Tech Computer Science and Business Systems (CSBS) student</strong> (expected graduation: <strong className="text-slate-900 dark:text-white font-semibold">2027</strong>).
           </p>
           <p>
             Today, I am deeply passionate about software development, full-stack engineering, artificial intelligence, product building, and creating impactful digital experiences.
@@ -331,7 +363,7 @@ const About: React.FC = () => (
         </div>
       </motion.section>
 
-      {/* Skills Grid */}
+      {/* Technical Skills */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -339,7 +371,7 @@ const About: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="mb-14"
       >
-        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">What I Work With</h2>
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Technical Skills &amp; Software Development Journey</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {SKILLS.map((skill, i) => (
             <motion.div
@@ -360,7 +392,7 @@ const About: React.FC = () => (
         </div>
       </motion.section>
 
-      {/* Direct Contact & Social */}
+      {/* Projects and Product Development */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -368,31 +400,65 @@ const About: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="mb-14"
       >
-        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Direct Contact & Social</h2>
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-5 tracking-tight">Projects &amp; Product Development</h2>
+        <div className="space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
+          <p>
+            My software development work focuses on full-stack web engineering, streaming AI backends, and practical developer tools:
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>
+              <strong className="text-slate-900 dark:text-white font-semibold">Mydeen AI</strong> — An intelligent conversational assistant built with React, TypeScript, FastAPI, and Groq inference streaming. Read the <Link to="/building-mydeen-ai" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">technical story</Link> or visit <a href="https://mydeenai.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">mydeenai.vercel.app</a>.
+            </li>
+            <li>
+              <strong className="text-slate-900 dark:text-white font-semibold">SafeCheck</strong> — A machine-learning-powered URL security and fraud analysis system.
+            </li>
+            <li>
+              <strong className="text-slate-900 dark:text-white font-semibold">Feast At Night</strong> — A food delivery concept web application.
+            </li>
+            <li>
+              <strong className="text-slate-900 dark:text-white font-semibold">Mydeen Dev</strong> — This personal engineering blog featuring technical articles on React, FastAPI, DevOps, TypeScript, and AI engineering.
+            </li>
+          </ul>
+        </div>
+      </motion.section>
+
+      {/* Official Social Profiles & Contact */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-14"
+      >
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Official Social Profiles</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a
-            href={`mailto:${AUTHOR_EMAIL}`}
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            href={AUTHOR_GITHUB}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-slate-300 dark:hover:border-white/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
           >
-            <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center flex-shrink-0">
-              <Mail size={18} className="text-indigo-500" />
+            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
+              <Github size={18} className="text-slate-700 dark:text-slate-200" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Email</p>
-              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">{AUTHOR_EMAIL}</p>
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">GitHub</p>
+              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">github.com/mohamed-mydeen</p>
             </div>
           </a>
 
           <a
-            href={`tel:${AUTHOR_PHONE.replace(/\s+/g, '')}`}
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            href={AUTHOR_LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-sky-300 dark:hover:border-sky-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
           >
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-center flex-shrink-0">
-              <Phone size={18} className="text-emerald-500" />
+            <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-500/20 flex items-center justify-center flex-shrink-0">
+              <Linkedin size={18} className="text-sky-500" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Phone / WhatsApp</p>
-              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">{AUTHOR_PHONE}</p>
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">LinkedIn</p>
+              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">mohamed-mydeen4262</p>
             </div>
           </a>
 
@@ -412,17 +478,30 @@ const About: React.FC = () => (
           </a>
 
           <a
-            href={AUTHOR_LINKEDIN}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-sky-300 dark:hover:border-sky-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            href={`mailto:${AUTHOR_EMAIL}`}
+            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
           >
-            <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-500/20 flex items-center justify-center flex-shrink-0">
-              <Linkedin size={18} className="text-sky-500" />
+            <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center flex-shrink-0">
+              <Mail size={18} className="text-indigo-500" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">LinkedIn</p>
-              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">mohamed-mydeen4262</p>
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Email</p>
+              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">{AUTHOR_EMAIL}</p>
+            </div>
+          </a>
+
+          <a
+            href={AUTHOR_ABOUTME}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-teal-300 dark:hover:border-teal-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+          >
+            <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-500/20 flex items-center justify-center flex-shrink-0">
+              <ArrowUpRight size={18} className="text-teal-500" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">about.me</p>
+              <p className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">about.me/mohamedmydeen</p>
             </div>
           </a>
         </div>
@@ -442,18 +521,74 @@ const About: React.FC = () => (
         </h2>
         <div className="p-6 sm:p-8 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50/50 dark:bg-ink-900/40 space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
           <p>
-            <strong className="text-slate-900 dark:text-white font-semibold">Mohamed Mydeen Shahabudeen</strong> is a Full Stack Developer and aspiring AI Engineer pursuing a Bachelor of Technology (B.Tech) in Computer Science and Business Systems (CSBS).
+            <strong className="text-slate-900 dark:text-white font-semibold">Mohamed Mydeen Shahabudeen M</strong> is a Software Developer, Full Stack Developer, and aspiring AI Engineer pursuing a Bachelor of Technology (B.Tech) in Computer Science and Business Systems (CSBS) at Francis Xavier Engineering College.
           </p>
           <p>
             His technical interests include web engineering, backend development, and artificial intelligence. Technologies featured in his work include React, TypeScript, Python, FastAPI, PostgreSQL, and Supabase.
           </p>
           <p>
-            His project work includes <a href="https://mydeenai.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline inline-flex items-center gap-0.5">Mydeen AI <ArrowUpRight size={13} className="inline" /></a> and SafeCheck, a URL security analysis project.
-          </p>
-          <p className="pt-2 border-t border-slate-200/60 dark:border-white/10 text-[14px]">
-            Follow his updates on Instagram at <a href={AUTHOR_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-pink-600 dark:text-pink-400 font-medium hover:underline">@mohamed_ukasha</a>, view his code repositories on <a href={AUTHOR_GITHUB} target="_blank" rel="noopener noreferrer" className="text-slate-800 dark:text-slate-200 font-medium hover:underline">GitHub</a>, or connect via <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 font-medium hover:underline">LinkedIn</a> and <a href={`mailto:${AUTHOR_EMAIL}`} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Email</a>.
+            Explore more on the <Link to="/" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Homepage</Link>, <Link to="/who-is-mohamed-mydeen" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Who is Mohamed Mydeen?</Link>, <Link to="/my-story" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">My Story</Link>, and <Link to="/author/mohamed-mydeen" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Author Archive</Link>.
           </p>
         </div>
+      </motion.section>
+
+      {/* Verified FAQ */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-14"
+      >
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: 'Who is Mohamed Mydeen Shahabudeen M?',
+              a: 'Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen (Ukasha)) is a Software Developer, Full Stack Developer, and aspiring AI Engineer. He is a B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College.',
+            },
+            {
+              q: 'What is Mohamed Mydeen’s academic status and expected graduation?',
+              a: 'He is currently pursuing a B.Tech in Computer Science and Business Systems (CSBS) at Francis Xavier Engineering College, Tirunelveli, with an expected graduation year of 2027.',
+            },
+            {
+              q: 'What projects has Mohamed Mydeen built?',
+              a: 'His public projects include Mydeen AI (conversational AI assistant built with React, TypeScript, FastAPI, and Groq), SafeCheck (ML-powered URL security analysis), Feast At Night, and the Mydeen Dev technical blog.',
+            },
+            {
+              q: 'Where are Mohamed Mydeen’s official websites and profiles?',
+              a: 'His official portfolio is at mydeen.vercel.app, his technical blog and biography are at mydeenblog.vercel.app, and his verified profiles are on GitHub (mohamed-mydeen), LinkedIn (mohamed-mydeen4262), and Instagram (@mohamed_ukasha).',
+            },
+          ].map(item => (
+            <div key={item.q} className="p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900">
+              <h3 className="font-display font-semibold text-[15px] text-slate-900 dark:text-white mb-1.5">{item.q}</h3>
+              <p className="text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Islamic Learning */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-14"
+      >
+        <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-4 tracking-tight">Islamic Learning</h2>
+        <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
+          Completed the Muballigh course at{' '}
+          <a
+            href="https://mosquesmap.com/mosques/masjid-thaqwa-tirunelveli"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+          >
+            Masjid Al-Taqwa
+          </a>
+          , Melapalayam, Tirunelveli.
+        </p>
       </motion.section>
 
       {/* CTA */}

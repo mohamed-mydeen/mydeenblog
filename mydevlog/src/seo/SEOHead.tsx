@@ -24,7 +24,6 @@ interface SEOHeadProps {
 }
 
 const DEFAULT_OG_IMAGE = `${SITE_URL}/my-photo.png`;
-const TWITTER_HANDLE = '@mohamedmydeen'; // TODO: update with real handle
 
 const SEOHead: React.FC<SEOHeadProps> = ({
   title,
@@ -44,16 +43,17 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   keywords,
 }) => {
   const fullTitle = title
-    ? `${title} | ${SITE_NAME}`
+    ? title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
     : `${SITE_NAME} — Mohamed Mydeen | Full Stack Developer & Aspiring AI Engineer`;
 
   const metaDescription =
     description ||
-    'Technical articles and project notes on full stack development and AI by Mohamed Mydeen Shahabudeen.';
+    'Technical articles and project notes on full stack development and AI by Mohamed Mydeen Shahabudeen M.';
 
-  const canonicalUrl = canonical
+  const rawCanonical = canonical
     ? canonical.startsWith('http') ? canonical : `${SITE_URL}${canonical}`
-    : SITE_URL;
+    : `${SITE_URL}/`;
+  const canonicalUrl = rawCanonical === SITE_URL ? `${SITE_URL}/` : rawCanonical;
 
   // Normalize schema to always render as array of <script> tags
   const schemas = schema
@@ -103,8 +103,6 @@ const SEOHead: React.FC<SEOHeadProps> = ({
 
       {/* ── Twitter Card ───────────────────────────────────────── */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:site" content={TWITTER_HANDLE} />
-      <meta name="twitter:creator" content={TWITTER_HANDLE} />
       <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />

@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles, BookOpen, Zap, Cpu, ShieldCheck, Database, Radio 
 import ArticleCard from '../components/ui/ArticleCard';
 import { articles, getFeaturedArticles } from '../data/articles';
 import SEOHead from '../seo/SEOHead';
-import { websiteSchema, personSchema, breadcrumbSchema, SITE_URL } from '../seo/schemas';
+import { websiteSchema, personSchema, SITE_URL } from '../seo/schemas';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -50,15 +50,14 @@ const Home: React.FC = () => {
   return (
     <main>
       <SEOHead
-        title="Mohamed Mydeen — Full Stack Developer & Aspiring AI Engineer | Tech Blog"
-        description="Technical articles and project notes by Mohamed Mydeen on full stack development, React, Python, and AI."
-        canonical={SITE_URL}
+        title="Mohamed Mydeen — Software Developer & Full Stack AI Blog"
+        description="Official blog and engineering journal of Mohamed Mydeen Shahabudeen M (Mohamed Mydeen). Articles on full stack development, React, FastAPI, Python, and AI."
+        canonical={`${SITE_URL}/`}
         schema={[
           websiteSchema(),
           personSchema(),
-          breadcrumbSchema([{ name: 'Home', url: SITE_URL }]),
         ]}
-        keywords="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Ukasha, full stack developer, AI engineer, React developer, tech blog, software engineering"
+        keywords="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Mohamed Mydeen Shahabudeen M, Mohamed Ukasha, Software Developer, Full Stack Developer, Aspiring AI Engineer, React developer, tech blog"
       />
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative min-h-[92vh] flex flex-col justify-center overflow-hidden pt-20">
@@ -106,18 +105,21 @@ const Home: React.FC = () => {
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20">
           {/* Badge */}
-          <motion.div custom={0} variants={fadeUp} initial="hidden" animate="show">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[11px] sm:text-[12px] font-semibold tracking-wide mb-8 shadow-sm">
+          <motion.div custom={0} variants={fadeUp} initial={false} animate="show">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[11px] sm:text-[12px] font-semibold tracking-wide mb-8 shadow-sm hover:bg-indigo-100/70 dark:hover:bg-indigo-950/60 transition-colors"
+            >
               <div className="w-5 h-5 rounded-full overflow-hidden border border-indigo-200 dark:border-indigo-500/30 flex-shrink-0">
-                <img src="/my-photo.png" alt="Mohamed Mydeen" className="w-full h-full object-cover" />
+                <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen M" className="w-full h-full object-cover" />
               </div>
               <span>Engineering Journal by Mohamed Mydeen</span>
-            </div>
+            </Link>
           </motion.div>
 
           {/* Headline */}
           <motion.h1
-            custom={1} variants={fadeUp} initial="hidden" animate="show"
+            custom={1} variants={fadeUp} initial={false} animate="show"
             className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-slate-900 dark:text-white tracking-tight leading-[1.05] max-w-4xl mb-6"
           >
             Deep dives into{' '}

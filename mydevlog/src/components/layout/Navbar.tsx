@@ -44,6 +44,13 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="group flex items-center gap-2.5">
+            <img
+              src="/favicon.svg"
+              alt="Mydeen Dev Logo"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200"
+            />
             <span className="font-display font-semibold text-slate-900 dark:text-white text-[15px] tracking-tight">
               mydeen<span className="text-indigo-500">.dev</span>
             </span>

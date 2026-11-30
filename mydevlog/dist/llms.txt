@@ -1,0 +1,27 @@
+# Mohamed Mydeen Shahabudeen M — Mydeen Dev
+
+> Official technical blog and biography of Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen (Ukasha)), a Software Developer, Full Stack Developer, and aspiring AI Engineer.
+
+## Identity & Academic Status
+- **Public Professional Name:** Mohamed Mydeen Shahabudeen M
+- **Preferred Display Name:** Mohamed Mydeen (Ukasha)
+- **Roles:** Software Developer, Full Stack Developer, Aspiring AI Engineer
+- **Academic Status:** B.Tech Computer Science and Business Systems (CSBS) student
+- **Institution:** Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India
+- **Expected Graduation:** 2027
+- **Recognition:** Best Student of the Year (2022–2023)
+
+## Key Pages
+- [Homepage](https://mydeenblog.vercel.app/): Technical articles and engineering journal.
+- [Official Biography](https://mydeenblog.vercel.app/about): Full biography, academic background, skills, projects, and achievements.
+- [Who is Mohamed Mydeen?](https://mydeenblog.vercel.app/who-is-mohamed-mydeen): Concise profile overview and FAQ.
+- [All Articles](https://mydeenblog.vercel.app/blog): Technical writing on React, TypeScript, FastAPI, DevOps, and AI engineering.
+- [Full Profile Context](https://mydeenblog.vercel.app/llms-full.txt): Extended public summary of projects and articles.
+
+## Official Profiles & Portfolio
+- Portfolio: https://mydeen.vercel.app/
+- GitHub: https://github.com/mohamed-mydeen
+- LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
+- Instagram: https://instagram.com/mohamed_ukasha
+- about.me: https://about.me/mohamedmydeen
+- Contact Email: mohamedmydeen.sd@gmail.com

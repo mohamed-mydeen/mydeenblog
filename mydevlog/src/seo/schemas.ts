@@ -4,19 +4,20 @@ export const SITE_URL = 'https://mydeenblog.vercel.app';
 export const SITE_NAME = 'Mydeen Dev';
 
 // Brand Identity
-export const AUTHOR_NAME       = 'Mohamed Mydeen Shahabudeen';
-export const AUTHOR_DISPLAY    = 'Mohamed Mydeen';
+export const AUTHOR_NAME       = 'Mohamed Mydeen Shahabudeen M';
+export const AUTHOR_DISPLAY    = 'Mohamed Mydeen (Ukasha)';
 export const AUTHOR_ALTERNATE_NAMES = [
   'Mohamed Mydeen',
   'Mohamed Ukasha',
+  'Mohamed Mydeen Shahabudeen',
 ];
 export const AUTHOR_GITHUB     = 'https://github.com/mohamed-mydeen';
 export const AUTHOR_LINKEDIN   = 'https://linkedin.com/in/mohamed-mydeen4262';
-export const AUTHOR_TWITTER    = 'https://twitter.com/mohamedmydeen';
 export const AUTHOR_INSTAGRAM  = 'https://instagram.com/mohamed_ukasha';
+export const AUTHOR_ABOUTME    = 'https://about.me/mohamedmydeen';
+export const AUTHOR_PORTFOLIO  = 'https://mydeen.vercel.app/';
 export const AUTHOR_EMAIL      = 'mohamedmydeen.sd@gmail.com';
-export const AUTHOR_PHONE      = '+91 9344990461';
-export const AUTHOR_WEBSITE    = SITE_URL;
+export const AUTHOR_WEBSITE    = `${SITE_URL}/`;
 export const AUTHOR_AI_PROJECT = 'https://mydeenai.vercel.app/';
 
 // SEO Keyword List
@@ -92,23 +93,45 @@ export const personSchema = () => ({
   name: AUTHOR_NAME,
   alternateName: AUTHOR_ALTERNATE_NAMES,
   givenName: 'Mohamed',
-  familyName: 'Mydeen Shahabudeen',
+  familyName: 'Mydeen Shahabudeen M',
   additionalName: 'Ukasha',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: ['Software Developer', 'Full Stack Developer', 'Aspiring AI Engineer'],
   description:
-    'Mohamed Mydeen Shahabudeen is a Full Stack Developer and aspiring AI engineer studying B.Tech in Computer Science and Business Systems. His website features technical articles and project work.',
+    'Mohamed Mydeen Shahabudeen M (Mohamed Mydeen / Ukasha) is a Software Developer, Full Stack Developer, and aspiring AI Engineer. He is a B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College (expected graduation: 2027).',
   url: `${SITE_URL}/about`,
   mainEntityOfPage: `${SITE_URL}/about`,
-  image: `${SITE_URL}/my-photo.png`,
+  image: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/my-photo.png`,
+  },
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Francis Xavier Engineering College',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tirunelveli',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+  },
+  award: 'Best Student of the Year (2022–2023)',
   sameAs: [
     AUTHOR_GITHUB,
     AUTHOR_LINKEDIN,
     AUTHOR_INSTAGRAM,
-    AUTHOR_TWITTER,
+    AUTHOR_ABOUTME,
+    AUTHOR_PORTFOLIO,
   ],
   knowsAbout: [
-    'React', 'TypeScript', 'Python', 'FastAPI', 'Artificial Intelligence',
-    'PostgreSQL', 'Supabase',
+    'Software Development',
+    'Full Stack Engineering',
+    'Artificial Intelligence',
+    'React',
+    'TypeScript',
+    'Python',
+    'FastAPI',
+    'PostgreSQL',
+    'Supabase',
   ],
 });
 
@@ -118,10 +141,16 @@ export const websiteSchema = () => ({
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
-  alternateName: ['Mohamed Mydeen Blog', 'Mydeen Dev Blog', 'Mohamed Mydeen Portfolio'],
-  url: SITE_URL,
+  alternateName: ['Mohamed Mydeen Blog', 'Mydeen Dev Blog', 'Mohamed Mydeen'],
+  url: `${SITE_URL}/`,
+  image: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/logo.png`,
+    width: 512,
+    height: 512,
+  },
   description:
-    'Premium personal tech blog by Mohamed Mydeen Shahabudeen — in-depth articles on React, JavaScript, AI engineering, full stack development, and software career growth.',
+    'Official blog and engineering journal of Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) — articles on React, TypeScript, FastAPI, AI engineering, and full stack software development.',
   publisher: { '@id': `${SITE_URL}/#person` },
   inLanguage: 'en-US',
   potentialAction: {
@@ -168,7 +197,7 @@ export const articleSchema = (article: Article) => ({
   },
   image: article.coverImage
     ? { '@type': 'ImageObject', url: article.coverImage, width: 1200, height: 630 }
-    : `${SITE_URL}/og/og-default.png`,
+    : { '@type': 'ImageObject', url: `${SITE_URL}/my-photo.png` },
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_URL}/article/${article.slug}`,
@@ -216,18 +245,27 @@ export const collectionPageSchema = (name: string, url: string, description: str
   isPartOf: { '@id': `${SITE_URL}/blog#blog` },
 });
 
-// Profile Page Schema
-export const profilePageSchema = (slug = 'author/mohamed-mydeen') => ({
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  '@id': `${SITE_URL}/${slug}#profilepage`,
-  name: 'Mohamed Mydeen Shahabudeen — Full Stack Developer',
-  description:
-    'Profile of Mohamed Mydeen Shahabudeen, a Full Stack Developer and aspiring AI engineer studying B.Tech in Computer Science and Business Systems.',
-  url: `${SITE_URL}/${slug}`,
-  mainEntity: { '@id': `${SITE_URL}/#person` },
-  about: { '@id': `${SITE_URL}/#person` },
-});
+// Profile Page Schema (embeds full Person inside mainEntity so Google ProfilePage validator never sees an unnamed @id reference)
+export const profilePageSchema = (
+  slug = 'author/mohamed-mydeen',
+  name = 'Mohamed Mydeen Shahabudeen M — Software Developer & Full Stack Developer',
+  description = 'Official profile and biography of Mohamed Mydeen Shahabudeen M (Mohamed Mydeen), Software Developer, Full Stack Developer, and aspiring AI Engineer.',
+) => {
+  const pageUrl = slug.startsWith('http') ? slug : `${SITE_URL}/${slug.replace(/^\//, '')}`;
+  const { '@context': _ctx, ...personEntity } = personSchema();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#profilepage`,
+    name,
+    description,
+    url: pageUrl,
+    dateCreated: '2025-05-01T00:00:00+05:30',
+    dateModified: '2026-11-30T00:00:00+05:30',
+    mainEntity: personEntity,
+    inLanguage: 'en-US',
+  };
+};
 
 // About / Story Page Schema
 export const aboutPageSchema = (url: string, name: string, description: string) => ({

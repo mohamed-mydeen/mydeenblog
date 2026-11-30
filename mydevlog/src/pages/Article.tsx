@@ -317,7 +317,7 @@ const Article: React.FC = () => {
         schema={[
           articleSchema(article),
           breadcrumbSchema([
-            { name: 'Home', url: SITE_URL },
+            { name: 'Home', url: `${SITE_URL}/` },
             { name: 'Blog', url: `${SITE_URL}/blog` },
             { name: article.category, url: `${SITE_URL}/category/${article.category.toLowerCase().replace(/\s+/g, '-')}` },
             { name: article.title, url: `${SITE_URL}/article/${article.slug}` },
@@ -380,7 +380,9 @@ const Article: React.FC = () => {
                     <img src="/my-photo.png" alt="Mohamed Mydeen" className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <p className="text-[13px] font-semibold text-slate-900 dark:text-white leading-none">Mohamed Mydeen</p>
+                    <Link to="/about" className="text-[13px] font-semibold text-slate-900 dark:text-white leading-none hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                      Mohamed Mydeen
+                    </Link>
                     <p className="text-[11px] text-slate-400 dark:text-slate-600 mt-0.5">Full Stack & AI Engineer</p>
                   </div>
                 </div>

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { User, Code2, Cpu, GraduationCap, Award, ArrowRight, Github, Linkedin, Instagram, Mail, Phone, ExternalLink } from 'lucide-react';
+import { User, Code2, Cpu, GraduationCap, Award, ArrowRight, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react';
 import SEOHead from '../seo/SEOHead';
 import {
   SITE_URL, AUTHOR_KEYWORDS, KNOWLEDGE_PANEL_FAQS,
-  AUTHOR_EMAIL, AUTHOR_PHONE, AUTHOR_INSTAGRAM, AUTHOR_LINKEDIN, AUTHOR_GITHUB,
-  personSchema, profilePageSchema, faqSchema, breadcrumbSchema,
+  AUTHOR_EMAIL, AUTHOR_INSTAGRAM, AUTHOR_LINKEDIN, AUTHOR_GITHUB,
+  profilePageSchema, faqSchema, breadcrumbSchema,
 } from '../seo/schemas';
 
 const FADE = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } };
@@ -20,11 +20,10 @@ const WhoIsMohamedMydeen: React.FC = () => {
         canonical={`${SITE_URL}/who-is-mohamed-mydeen`}
         keywords={AUTHOR_KEYWORDS.join(', ')}
         schema={[
-          personSchema(),
           profilePageSchema('who-is-mohamed-mydeen'),
           faqSchema(KNOWLEDGE_PANEL_FAQS),
           breadcrumbSchema([
-            { name: 'Home', url: SITE_URL },
+            { name: 'Home', url: `${SITE_URL}/` },
             { name: 'Who is Mohamed Mydeen?', url: `${SITE_URL}/who-is-mohamed-mydeen` },
           ]),
         ]}
@@ -32,10 +31,10 @@ const WhoIsMohamedMydeen: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Hero */}
-        <motion.div variants={FADE} initial="hidden" animate="show" transition={{ duration: 0.6 }}
+        <motion.div variants={FADE} initial={false} animate="show" transition={{ duration: 0.6 }}
           className="flex flex-col sm:flex-row gap-8 items-center sm:items-start mb-16">
           <div className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-indigo-500/30 shadow-xl flex-shrink-0">
-            <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen" className="w-full h-full object-cover" />
+            <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen M" className="w-full h-full object-cover" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-indigo-500 uppercase tracking-widest mb-2">Who is</p>
@@ -43,9 +42,9 @@ const WhoIsMohamedMydeen: React.FC = () => {
               Mohamed Mydeen
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg leading-relaxed max-w-xl">
-              Full name: <strong className="text-slate-700 dark:text-slate-200">Mohamed Mydeen Shahabudeen</strong>.
+              Full name: <strong className="text-slate-700 dark:text-slate-200">Mohamed Mydeen Shahabudeen M</strong>.
               Also known as <strong className="text-slate-700 dark:text-slate-200">Mohamed Ukasha</strong>.
-              Full Stack & AI Engineer · B.Tech CSBS · FXEC, Tirunelveli.
+              Software Developer · Full Stack Developer · B.Tech CSBS · FXEC, Tirunelveli.
             </p>
             <div className="flex flex-wrap gap-2.5 mt-4">
               <a href={AUTHOR_GITHUB} target="_blank" rel="noopener noreferrer"
@@ -59,10 +58,6 @@ const WhoIsMohamedMydeen: React.FC = () => {
               <a href={`mailto:${AUTHOR_EMAIL}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 text-[12px] font-medium hover:bg-indigo-100 dark:hover:bg-indigo-950/40 transition-colors">
                 <Mail size={13} /> Email
-              </a>
-              <a href={`tel:${AUTHOR_PHONE.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 text-[12px] font-medium hover:bg-emerald-100 dark:hover:bg-emerald-950/40 transition-colors">
-                <Phone size={13} /> Phone
               </a>
               <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 text-[12px] font-medium hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
@@ -80,14 +75,13 @@ const WhoIsMohamedMydeen: React.FC = () => {
         <motion.div variants={FADE} initial="hidden" animate="show" transition={{ duration: 0.5, delay: 0.1 }}
           className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
           {[
-            { icon: <User size={18} />, label: 'Full Name', value: 'Mohamed Mydeen Shahabudeen' },
-            { icon: <User size={18} />, label: 'Also Known As', value: 'Mohamed Ukasha · Mydeen' },
+            { icon: <User size={18} />, label: 'Full Name', value: 'Mohamed Mydeen Shahabudeen M' },
+            { icon: <User size={18} />, label: 'Also Known As', value: 'Mohamed Mydeen (Ukasha)' },
             { icon: <Mail size={18} />, label: 'Email', value: AUTHOR_EMAIL },
-            { icon: <Phone size={18} />, label: 'Phone', value: AUTHOR_PHONE },
             { icon: <Instagram size={18} />, label: 'Instagram', value: '@mohamed_ukasha' },
             { icon: <GraduationCap size={18} />, label: 'College', value: 'Francis Xavier Engineering College (FXEC)' },
-            { icon: <Code2 size={18} />, label: 'Degree', value: 'B.Tech CSBS — Tirunelveli, Tamil Nadu' },
-            { icon: <Cpu size={18} />, label: 'Role', value: 'Full Stack & AI Engineer' },
+            { icon: <Code2 size={18} />, label: 'Degree', value: 'B.Tech CSBS Student (Expected: 2027)' },
+            { icon: <Cpu size={18} />, label: 'Role', value: 'Software & Full Stack Developer' },
             { icon: <Award size={18} />, label: 'Award', value: 'Best Student of the Year 2022-2023' },
           ].map(fact => (
             <div key={fact.label} className="flex items-start gap-3 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900">

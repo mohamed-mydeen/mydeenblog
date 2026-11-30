@@ -39,7 +39,11 @@ export default defineConfig({
     sitemap({
       hostname: 'https://mydeenblog.vercel.app',
       dynamicRoutes,
-      exclude: ['/404', '/news'],
+      exclude: [
+        '/404',
+        '/news',
+        ...getAllTags().map(t => `/tag/${slugify(t)}`),
+      ],
       changefreq: 'weekly',
       priority: 0.8,
     }),
@@ -102,6 +106,7 @@ export default defineConfig({
         '/contact',
         '/newsletter',
         '/news',
+        '/404',
         ...dynamicRoutes
       ];
     },

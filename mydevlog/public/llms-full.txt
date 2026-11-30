@@ -1,0 +1,50 @@
+# Mohamed Mydeen Shahabudeen M — Extended Public Profile
+
+> This file provides a structured, public summary of Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen (Ukasha)) for search and documentation tools. It contains only public professional, academic, and project information.
+
+## Identity
+- **Public Professional Name:** Mohamed Mydeen Shahabudeen M
+- **Preferred Display Name:** Mohamed Mydeen (Ukasha)
+- **Roles:** Software Developer, Full Stack Developer, Aspiring AI Engineer
+- **Official Blog & Biography:** https://mydeenblog.vercel.app/about
+- **Official Portfolio:** https://mydeen.vercel.app/
+
+## Education
+- **Degree:** Bachelor of Technology (B.Tech) in Computer Science and Business Systems (CSBS)
+- **Status:** Currently pursuing (student)
+- **Institution:** Francis Xavier Engineering College (FXEC), Tirunelveli, Tamil Nadu, India
+- **Expected Graduation:** 2027
+
+## Honors & Awards
+- **Best Student of the Year (2022–2023)** — Awarded for academic consistency, discipline, character, and conduct.
+
+## Technical Skills
+- **Frontend:** React, TypeScript, Tailwind CSS, Progressive Web Apps (PWA)
+- **Backend:** Python, FastAPI, REST APIs, Server-Sent Events (SSE)
+- **AI / ML:** LLM integration, streaming inference pipelines, RAG concepts, ML-based URL security analysis
+- **Databases:** PostgreSQL, MongoDB, Supabase
+
+## Public Projects
+1. **Mydeen AI** (https://mydeenai.vercel.app/) — Intelligent conversational assistant built with React, TypeScript, FastAPI, and Groq inference streaming.
+2. **SafeCheck** — Machine-learning-powered URL security and fraud detection project.
+3. **Feast At Night** — Food delivery concept web application.
+4. **Mydeen Dev** (https://mydeenblog.vercel.app/) — Personal engineering blog covering React, TypeScript, FastAPI, DevOps, and AI engineering.
+
+## Featured Technical Articles
+- [Building Production-Ready AI APIs with FastAPI & Groq](https://mydeenblog.vercel.app/article/building-scalable-ai-with-fastapi-groq)
+- [Real-Time Features at Scale: Supabase Architecture Patterns](https://mydeenblog.vercel.app/article/supabase-real-time-architecture)
+- [React Performance Optimization Patterns](https://mydeenblog.vercel.app/article/react-performance-optimization-patterns)
+- [PWA Architecture: Offline-First Web Apps](https://mydeenblog.vercel.app/article/pwa-architecture-offline-first)
+- [URL Security Analysis with Machine Learning](https://mydeenblog.vercel.app/article/url-security-analysis-machine-learning)
+- [TypeScript Advanced Patterns](https://mydeenblog.vercel.app/article/typescript-advanced-patterns)
+- [What is DevOps? The Complete Beginner's Guide](https://mydeenblog.vercel.app/article/what-is-devops)
+
+## Official Links
+- Portfolio: https://mydeen.vercel.app/
+- Blog: https://mydeenblog.vercel.app/
+- About: https://mydeenblog.vercel.app/about
+- GitHub: https://github.com/mohamed-mydeen
+- LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
+- Instagram: https://instagram.com/mohamed_ukasha
+- about.me: https://about.me/mohamedmydeen
+- Email: mohamedmydeen.sd@gmail.com

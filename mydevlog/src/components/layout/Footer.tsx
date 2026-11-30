@@ -1,23 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Instagram, Mail, Phone, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, ArrowUpRight } from 'lucide-react';
 import {
   AUTHOR_GITHUB,
   AUTHOR_LINKEDIN,
   AUTHOR_INSTAGRAM,
   AUTHOR_EMAIL,
-  AUTHOR_PHONE,
 } from '../../seo/schemas';
 
 const LINKS = {
   writing: [
     { label: 'All Articles', href: '/blog' },
-    { label: 'AI Engineering', href: '/blog?category=AI+Engineering' },
-    { label: 'React', href: '/blog?category=React' },
-    { label: 'Backend', href: '/blog?category=Backend' },
+    { label: 'AI Engineering', href: '/category/ai-engineering' },
+    { label: 'React', href: '/category/react' },
+    { label: 'Backend', href: '/category/backend' },
   ],
   personal: [
     { label: 'About', href: '/about' },
+    { label: 'Who is Mohamed Mydeen?', href: '/who-is-mohamed-mydeen' },
     { label: 'Newsletter', href: '/newsletter' },
     { label: 'Contact', href: '/contact' },
   ],
@@ -29,7 +29,14 @@ const Footer: React.FC = () => (
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
         {/* Brand */}
         <div className="md:col-span-2">
-          <Link to="/" className="inline-flex items-center gap-2 mb-4">
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-4">
+            <img
+              src="/favicon.svg"
+              alt="Mydeen Dev Logo"
+              width={24}
+              height={24}
+              className="w-6 h-6 rounded-md"
+            />
             <span className="font-display font-semibold text-slate-900 dark:text-white">
               mydeen<span className="text-indigo-500">.dev</span>
             </span>
@@ -43,7 +50,6 @@ const Footer: React.FC = () => (
               { icon: Instagram, href: AUTHOR_INSTAGRAM, label: 'Instagram' },
               { icon: Linkedin, href: AUTHOR_LINKEDIN, label: 'LinkedIn' },
               { icon: Mail, href: `mailto:${AUTHOR_EMAIL}`, label: 'Email' },
-              { icon: Phone, href: `tel:${AUTHOR_PHONE.replace(/\s+/g, '')}`, label: 'Phone' },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
@@ -116,7 +122,7 @@ const Footer: React.FC = () => (
 
       <div className="pt-8 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row items-center justify-center gap-4">
         <p className="text-[12px] text-slate-400 dark:text-slate-600">
-          © {new Date().getFullYear()} Mohamed Mydeen Shahabudeen. All rights reserved.
+          © {new Date().getFullYear()} Mohamed Mydeen Shahabudeen M. All rights reserved.
         </p>
       </div>
     </div>
