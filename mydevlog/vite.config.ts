@@ -96,7 +96,7 @@ export default defineConfig({
 
   // SSG: vite-ssg looks for this to understand routes
   ssgOptions: {
-    script: 'async',
+    script: 'defer',
     includedRoutes() {
       // Define the base static routes + all dynamic routes
       return [

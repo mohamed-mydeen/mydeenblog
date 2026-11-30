@@ -151,7 +151,7 @@ const About: React.FC = () => (
 
       {/* Personal Background & Early Life */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -207,7 +207,7 @@ const About: React.FC = () => (
 
       {/* Philosophy & Travel */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -221,7 +221,7 @@ const About: React.FC = () => (
 
       {/* Role Models */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -248,7 +248,7 @@ const About: React.FC = () => (
 
       {/* Future Visions */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -273,7 +273,7 @@ const About: React.FC = () => (
 
       {/* Awards and Achievements */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -295,7 +295,7 @@ const About: React.FC = () => (
 
       {/* Academic Background & Educational Institution */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -314,7 +314,7 @@ const About: React.FC = () => (
 
       {/* Inspirational Quote */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -331,7 +331,7 @@ const About: React.FC = () => (
 
       {/* Faith & Reflection */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -365,7 +365,7 @@ const About: React.FC = () => (
 
       {/* Technical Skills */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -376,7 +376,7 @@ const About: React.FC = () => (
           {SKILLS.map((skill, i) => (
             <motion.div
               key={skill.label}
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
@@ -394,7 +394,7 @@ const About: React.FC = () => (
 
       {/* Projects and Product Development */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -424,7 +424,7 @@ const About: React.FC = () => (
 
       {/* Official Social Profiles & Contact */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -509,7 +509,7 @@ const About: React.FC = () => (
 
       {/* Profile Summary & Professional Overview */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -534,7 +534,7 @@ const About: React.FC = () => (
 
       {/* Verified FAQ */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -570,7 +570,7 @@ const About: React.FC = () => (
 
       {/* Islamic Learning */}
       <motion.section
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}

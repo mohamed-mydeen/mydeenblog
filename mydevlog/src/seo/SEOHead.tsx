@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import { Head as Helmet } from 'vite-react-ssg';
 import { SITE_URL, SITE_NAME, AUTHOR_NAME } from './schemas';
 
 interface SEOHeadProps {
@@ -111,11 +111,9 @@ const SEOHead: React.FC<SEOHeadProps> = ({
 
       {/* ── JSON-LD Structured Data ─────────────────────────────── */}
       {schemas.map((s, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(s, null, 0) }}
-        />
+        <script key={i} type="application/ld+json">
+          {JSON.stringify(s, null, 0)}
+        </script>
       ))}
     </Helmet>
   );

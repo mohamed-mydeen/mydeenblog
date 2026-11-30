@@ -131,7 +131,7 @@ const Home: React.FC = () => {
 
           {/* Subheadline */}
           <motion.p
-            custom={2} variants={fadeUp} initial="hidden" animate="show"
+            custom={2} variants={fadeUp} initial={false} animate="show"
             className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mb-10"
           >
             Practical articles on building production-grade software — from FastAPI streaming AI backends to React performance patterns and everything in between.
@@ -139,7 +139,7 @@ const Home: React.FC = () => {
 
           {/* CTAs */}
           <motion.div
-            custom={3} variants={fadeUp} initial="hidden" animate="show"
+            custom={3} variants={fadeUp} initial={false} animate="show"
             className="flex flex-wrap gap-4"
           >
             <Link
@@ -159,7 +159,7 @@ const Home: React.FC = () => {
 
           {/* Stats row */}
           <motion.div
-            custom={4} variants={fadeUp} initial="hidden" animate="show"
+            custom={4} variants={fadeUp} initial={false} animate="show"
             className="flex flex-wrap gap-8 mt-14 pt-8 border-t border-slate-100 dark:border-white/10"
           >
             {[
