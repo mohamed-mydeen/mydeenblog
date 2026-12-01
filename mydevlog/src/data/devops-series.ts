@@ -337,7 +337,7 @@ Think of a computer as a giant **Apartment Building**:
 - The **Firewall** is the security guard at the door who only allows authorized people into specific rooms.
 
 ## 5. How it works
-When you type \`https://mydeenblog.vercel.app\` in your browser:
+When you type \`https://blog.mohamedmydeen.dev\` in your browser:
 1. Your computer asks a **DNS** server: *"What is the IP address for this domain?"*
 2. DNS answers: *"It is 76.76.21.21"*
 3. Your computer travels to that **IP Address**.

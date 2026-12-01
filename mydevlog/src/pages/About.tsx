@@ -557,7 +557,7 @@ const About: React.FC = () => (
             },
             {
               q: 'Where are Mohamed Mydeen’s official websites and profiles?',
-              a: 'His official portfolio is at mydeen.vercel.app, his technical blog and biography are at mydeenblog.vercel.app, and his verified profiles are on GitHub (mohamed-mydeen), LinkedIn (mohamed-mydeen4262), and Instagram (@mohamed_ukasha).',
+              a: 'His official portfolio is at mydeen.vercel.app, his technical blog and biography are at blog.mohamedmydeen.dev, and his verified profiles are on GitHub (mohamed-mydeen), LinkedIn (mohamed-mydeen4262), and Instagram (@mohamed_ukasha).',
             },
           ].map(item => (
             <div key={item.q} className="p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900">

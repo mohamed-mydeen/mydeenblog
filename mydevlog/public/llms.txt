@@ -12,11 +12,11 @@
 - **Recognition:** Best Student of the Year (2022–2023)
 
 ## Key Pages
-- [Homepage](https://mydeenblog.vercel.app/): Technical articles and engineering journal.
-- [Official Biography](https://mydeenblog.vercel.app/about): Full biography, academic background, skills, projects, and achievements.
-- [Who is Mohamed Mydeen?](https://mydeenblog.vercel.app/who-is-mohamed-mydeen): Concise profile overview and FAQ.
-- [All Articles](https://mydeenblog.vercel.app/blog): Technical writing on React, TypeScript, FastAPI, DevOps, and AI engineering.
-- [Full Profile Context](https://mydeenblog.vercel.app/llms-full.txt): Extended public summary of projects and articles.
+- [Homepage](https://blog.mohamedmydeen.dev/): Technical articles and engineering journal.
+- [Official Biography](https://blog.mohamedmydeen.dev/about): Full biography, academic background, skills, projects, and achievements.
+- [Who is Mohamed Mydeen?](https://blog.mohamedmydeen.dev/who-is-mohamed-mydeen): Concise profile overview and FAQ.
+- [All Articles](https://blog.mohamedmydeen.dev/blog): Technical writing on React, TypeScript, FastAPI, DevOps, and AI engineering.
+- [Full Profile Context](https://blog.mohamedmydeen.dev/llms-full.txt): Extended public summary of projects and articles.
 
 ## Official Profiles & Portfolio
 - Portfolio: https://mydeen.vercel.app/

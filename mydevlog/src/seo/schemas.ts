@@ -1,6 +1,6 @@
 import type { Article } from '../data/articles';
 
-export const SITE_URL = 'https://mydeenblog.vercel.app';
+export const SITE_URL = 'https://blog.mohamedmydeen.dev';
 export const SITE_NAME = 'Mydeen Dev';
 
 // Brand Identity
