@@ -1,13 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Menu, X, Command } from 'lucide-react';
+import { Search, Menu, X, Command, Home, BookOpen, Globe, Mail, User } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Writing', href: '/blog' },
   { label: 'Daily News', href: '/news' },
   { label: 'About', href: '/about' },
   { label: 'Newsletter', href: '/newsletter' },
+];
+
+const BOTTOM_NAV_ITEMS = [
+  { label: 'Home', href: '/', icon: Home },
+  { label: 'Writing', href: '/blog', icon: BookOpen },
+  { label: 'News', href: '/news', icon: Globe },
+  { label: 'Newsletter', href: '/newsletter', icon: Mail },
+  { label: 'About', href: '/about', icon: User },
 ];
 
 interface NavbarProps {
@@ -90,6 +98,13 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
               </div>
             </button>
             <button
+              onClick={onOpenCommand}
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white dark:bg-ink-900 neo-btn"
+              aria-label="Search articles"
+            >
+              <Search size={16} />
+            </button>
+            <button
               onClick={() => setMobileOpen(v => !v)}
               className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white dark:bg-ink-900 neo-btn"
               aria-label="Toggle menu"
@@ -99,6 +114,32 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
           </div>
         </div>
       </motion.header>
+
+      {/* Mobile Floating Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-white dark:bg-ink-900 neo-card px-2 py-2 flex items-center justify-around"
+      >
+        {BOTTOM_NAV_ITEMS.map(({ label, href, icon: Icon }) => {
+          const isActive =
+            href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              to={href}
+              aria-label={label}
+              title={label}
+              className={`w-11 h-10 rounded-xl flex items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-[2px_2px_0_#4f46e5]'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Icon size={18} strokeWidth={isActive ? 2.4 : 2} />
+            </Link>
+          );
+        })}
+      </nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
