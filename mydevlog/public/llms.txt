@@ -19,7 +19,7 @@
 - [Full Profile Context](https://blog.mohamedmydeen.dev/llms-full.txt): Extended public summary of projects and articles.
 
 ## Official Profiles & Portfolio
-- Portfolio: https://mydeen.vercel.app/
+- Portfolio: https://mohamedmydeen.dev/
 - GitHub: https://github.com/mohamed-mydeen
 - LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
 - Instagram: https://instagram.com/mohamed_ukasha

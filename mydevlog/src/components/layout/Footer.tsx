@@ -108,7 +108,7 @@ const Footer: React.FC = () => (
             </li>
             <li>
               <a
-                href="https://mydeen.vercel.app/"
+                href="https://mohamedmydeen.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"

@@ -7,7 +7,7 @@
 - **Preferred Display Name:** Mohamed Mydeen (Ukasha)
 - **Roles:** Software Developer, Full Stack Developer, Aspiring AI Engineer
 - **Official Blog & Biography:** https://blog.mohamedmydeen.dev/about
-- **Official Portfolio:** https://mydeen.vercel.app/
+- **Official Portfolio:** https://mohamedmydeen.dev/
 
 ## Education
 - **Degree:** Bachelor of Technology (B.Tech) in Computer Science and Business Systems (CSBS)
@@ -40,7 +40,7 @@
 - [What is DevOps? The Complete Beginner's Guide](https://blog.mohamedmydeen.dev/article/what-is-devops)
 
 ## Official Links
-- Portfolio: https://mydeen.vercel.app/
+- Portfolio: https://mohamedmydeen.dev/
 - Blog: https://blog.mohamedmydeen.dev/
 - About: https://blog.mohamedmydeen.dev/about
 - GitHub: https://github.com/mohamed-mydeen
