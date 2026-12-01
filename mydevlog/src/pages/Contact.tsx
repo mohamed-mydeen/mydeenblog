@@ -11,15 +11,45 @@ import {
   AUTHOR_GITHUB,
 } from '../seo/schemas';
 
+function getContactEndpoint(): string {
+  const configured = import.meta.env.VITE_CONTACT_API_URL as string | undefined;
+  if (configured) return configured;
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return 'http://localhost:5174/api/contact';
+  }
+  return 'https://mydeenlabs.vercel.app/api/contact';
+}
+
 const Contact: React.FC = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     setStatus('sending');
-    await new Promise(r => setTimeout(r, 1500));
-    setStatus('sent');
+    try {
+      const response = await fetch(getContactEndpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: form.name.trim(),
+          email: form.email.trim(),
+          enquiry_category: 'Blog Enquiry',
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+        }),
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error || 'Unable to send your message right now. Please try again.');
+      }
+      setStatus('sent');
+    } catch (err) {
+      setStatus('idle');
+      setErrorMsg(err instanceof Error ? err.message : 'Network error. Please try again.');
+    }
   };
 
   return (
@@ -69,8 +99,8 @@ const Contact: React.FC = () => {
                 <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Message sent!</h3>
                 <p className="text-slate-500 dark:text-slate-400 text-sm">I'll get back to you within a day or two.</p>
                 <button
-                  onClick={() => { setStatus('idle'); setForm({ name: '', email: '', subject: '', message: '' }); }}
-                  className="mt-6 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/20 text-[13px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-all"
+                  onClick={() => { setStatus('idle'); setErrorMsg(null); setForm({ name: '', email: '', subject: '', message: '' }); }}
+                  className="mt-6 px-5 py-2.5 rounded-lg bg-white dark:bg-ink-900 text-[13px] font-semibold text-slate-700 dark:text-slate-300 neo-btn"
                 >
                   Send another
                 </button>
@@ -107,7 +137,7 @@ const Contact: React.FC = () => {
                     value={form.subject}
                     onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
                     placeholder="What's this about?"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 text-[13px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-300 dark:focus:border-indigo-500/50 transition-all"
+                    className="w-full px-4 py-2.5 rounded-lg border-2 border-slate-900 dark:border-white/25 bg-white dark:bg-ink-900 text-[13px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all"
                   />
                 </div>
                 <div>
@@ -118,13 +148,16 @@ const Contact: React.FC = () => {
                     value={form.message}
                     onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                     placeholder="Tell me more..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 text-[13px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-300 dark:focus:border-indigo-500/50 transition-all resize-none"
+                    className="w-full px-4 py-2.5 rounded-lg border-2 border-slate-900 dark:border-white/25 bg-white dark:bg-ink-900 text-[13px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all resize-none"
                   />
                 </div>
+                {errorMsg && (
+                  <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{errorMsg}</p>
+                )}
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 disabled:opacity-60 transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-semibold disabled:opacity-60 neo-btn"
                 >
                   {status === 'sending' ? (
                     <><Loader2 size={14} className="animate-spin" /> Sending...</>
@@ -146,7 +179,7 @@ const Contact: React.FC = () => {
             {/* Direct Email Card */}
             <a
               href={`mailto:${AUTHOR_EMAIL}`}
-              className="block p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50 dark:bg-ink-900 hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+              className="block p-5 rounded-xl bg-slate-50 dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
             >
               <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center mb-4">
                 <Mail size={18} className="text-indigo-500" />
@@ -169,7 +202,7 @@ const Contact: React.FC = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50 dark:bg-ink-900 hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <div className="w-10 h-10 rounded-xl bg-white dark:bg-ink-800 border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
                     <Icon size={16} className={iconColor} />
