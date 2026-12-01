@@ -59,7 +59,7 @@ const About: React.FC = () => (
         <div className="flex flex-col sm:flex-row gap-8 items-start">
           {/* Avatar */}
           <div className="relative flex-shrink-0">
-            <div className="w-24 h-24 rounded-3xl overflow-hidden border border-slate-200/60 dark:border-white/10 shadow-xl shadow-indigo-200/20 dark:shadow-black/40 bg-slate-50 dark:bg-ink-900">
+            <div className="w-24 h-24 rounded-xl overflow-hidden bg-slate-50 dark:bg-ink-900 neo-card">
               <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen M — Software Developer" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-lg bg-emerald-400 border-2 border-white dark:border-ink-950 shadow-sm flex items-center justify-center">
@@ -83,7 +83,7 @@ const About: React.FC = () => (
                 href={AUTHOR_PORTFOLIO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[12px] font-semibold hover:bg-indigo-700 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-[12px] font-semibold hover:bg-indigo-700 neo-btn"
               >
                 Portfolio <ArrowUpRight size={12} />
               </a>
@@ -91,7 +91,7 @@ const About: React.FC = () => (
                 href={AUTHOR_GITHUB}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[12px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[12px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 neo-btn"
               >
                 <Github size={13} /> GitHub
               </a>
@@ -99,7 +99,7 @@ const About: React.FC = () => (
                 href={AUTHOR_LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-sky-200 dark:border-sky-500/20 text-sky-600 dark:text-sky-400 bg-sky-50/50 dark:bg-sky-950/20 text-[12px] font-semibold hover:bg-sky-100/60 dark:hover:bg-sky-950/40 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/30 text-[12px] font-semibold hover:bg-sky-100 dark:hover:bg-sky-950/50 neo-btn"
               >
                 <Linkedin size={13} /> LinkedIn
               </a>
@@ -107,13 +107,13 @@ const About: React.FC = () => (
                 href={AUTHOR_INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-pink-200 dark:border-pink-500/20 text-pink-600 dark:text-pink-400 bg-pink-50/50 dark:bg-pink-950/20 text-[12px] font-semibold hover:bg-pink-100/60 dark:hover:bg-pink-950/40 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/30 text-[12px] font-semibold hover:bg-pink-100 dark:hover:bg-pink-950/50 neo-btn"
               >
                 <Instagram size={13} /> Instagram
               </a>
               <a
                 href={`mailto:${AUTHOR_EMAIL}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 text-[12px] font-semibold hover:bg-indigo-100/60 dark:hover:bg-indigo-950/40 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 text-[12px] font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-950/50 neo-btn"
               >
                 <Mail size={13} /> Email
               </a>
@@ -121,7 +121,7 @@ const About: React.FC = () => (
                 href="https://mydeenai.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 text-[12px] font-semibold hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-ink-900 text-slate-700 dark:text-slate-300 text-[12px] font-semibold hover:bg-slate-50 dark:hover:bg-white/5 neo-btn"
               >
                 Mydeen AI <ArrowUpRight size={12} />
               </a>
@@ -318,7 +318,7 @@ const About: React.FC = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-14 text-center max-w-xl mx-auto py-6 border-t border-b border-slate-100 dark:border-white/5"
+        className="mb-14 text-center max-w-xl mx-auto p-6 rounded-xl bg-white dark:bg-ink-900 neo-card"
       >
         <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">A Core Realization</span>
         <p className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-white leading-relaxed mt-2 mb-3">
@@ -380,7 +380,7 @@ const About: React.FC = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="flex items-start gap-3 p-4 rounded-xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-colors"
+              className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
             >
               <span className="text-2xl flex-shrink-0">{skill.icon}</span>
               <div>
@@ -436,7 +436,7 @@ const About: React.FC = () => (
             href={AUTHOR_GITHUB}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-slate-300 dark:hover:border-white/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
               <Github size={18} className="text-slate-700 dark:text-slate-200" />
@@ -451,7 +451,7 @@ const About: React.FC = () => (
             href={AUTHOR_LINKEDIN}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-sky-300 dark:hover:border-sky-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-500/20 flex items-center justify-center flex-shrink-0">
               <Linkedin size={18} className="text-sky-500" />
@@ -466,7 +466,7 @@ const About: React.FC = () => (
             href={AUTHOR_INSTAGRAM}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-pink-300 dark:hover:border-pink-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="w-11 h-11 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-100 dark:border-pink-500/20 flex items-center justify-center flex-shrink-0">
               <Instagram size={18} className="text-pink-500" />
@@ -479,7 +479,7 @@ const About: React.FC = () => (
 
           <a
             href={`mailto:${AUTHOR_EMAIL}`}
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center flex-shrink-0">
               <Mail size={18} className="text-indigo-500" />
@@ -494,7 +494,7 @@ const About: React.FC = () => (
             href={AUTHOR_ABOUTME}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 hover:border-teal-300 dark:hover:border-teal-500/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-500/20 flex items-center justify-center flex-shrink-0">
               <ArrowUpRight size={18} className="text-teal-500" />
@@ -519,7 +519,7 @@ const About: React.FC = () => (
         <h2 id="profile-overview-heading" className="font-display font-bold text-2xl text-slate-900 dark:text-white mb-6 tracking-tight">
           Professional Profile &amp; Summary
         </h2>
-        <div className="p-6 sm:p-8 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50/50 dark:bg-ink-900/40 space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
+        <div className="p-6 sm:p-8 rounded-xl bg-slate-50/70 dark:bg-ink-900 neo-card space-y-4 text-[15px] text-slate-600 dark:text-slate-400 leading-[1.85]">
           <p>
             <strong className="text-slate-900 dark:text-white font-semibold">Mohamed Mydeen Shahabudeen M</strong> is a Software Developer, Full Stack Developer, and aspiring AI Engineer pursuing a Bachelor of Technology (B.Tech) in Computer Science and Business Systems (CSBS) at Francis Xavier Engineering College.
           </p>
@@ -560,7 +560,7 @@ const About: React.FC = () => (
               a: 'His official portfolio is at mydeen.vercel.app, his technical blog and biography are at blog.mohamedmydeen.dev, and his verified profiles are on GitHub (mohamed-mydeen), LinkedIn (mohamed-mydeen4262), and Instagram (@mohamed_ukasha).',
             },
           ].map(item => (
-            <div key={item.q} className="p-5 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900">
+            <div key={item.q} className="p-5 rounded-xl bg-white dark:bg-ink-900 neo-card">
               <h3 className="font-display font-semibold text-[15px] text-slate-900 dark:text-white mb-1.5">{item.q}</h3>
               <p className="text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">{item.a}</p>
             </div>
@@ -592,11 +592,11 @@ const About: React.FC = () => (
       </motion.section>
 
       {/* CTA */}
-      <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-100 dark:border-white/10">
-        <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 transition-colors">
+      <div className="flex flex-wrap gap-4 pt-6 border-t-2 border-slate-900/15 dark:border-white/15">
+        <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-semibold neo-btn">
           Read my writing <ArrowUpRight size={13} />
         </Link>
-        <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 text-[13px] font-semibold hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+        <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white dark:bg-ink-900 text-slate-700 dark:text-slate-300 text-[13px] font-semibold neo-btn">
           Get in touch
         </Link>
       </div>
