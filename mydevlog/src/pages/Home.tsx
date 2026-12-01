@@ -60,55 +60,42 @@ const Home: React.FC = () => {
         keywords="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Mohamed Mydeen Shahabudeen M, Mohamed Ukasha, Software Developer, Full Stack Developer, Aspiring AI Engineer, React developer, tech blog"
       />
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center overflow-hidden pt-20">
-
-        {/* Premium dot-matrix background pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] dark:bg-[radial-gradient(#ffffff04_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,white,transparent)] pointer-events-none" />
-
-        {/* Background orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-[700px] h-[700px] bg-gradient-to-br from-indigo-100/60 via-violet-100/40 to-transparent rounded-full blur-3xl dark:from-indigo-900/20 dark:via-violet-900/10" />
-          <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-100/50 to-transparent rounded-full blur-3xl dark:from-cyan-900/10" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-px">
-            <div className="absolute w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2 bg-gradient-radial from-indigo-50/40 to-transparent dark:from-indigo-950/20 rounded-full" />
-          </div>
-        </div>
-
-        {/* Floating decorative high-end elements (Sleek tech icons instead of cheap emojis) */}
+      <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden pt-20 neo-grid-bg border-b-2 border-slate-900 dark:border-white/20">
+        {/* Crisp Neo-Brutalist floating tech icon badges */}
         <motion.div
-          animate={{ y: [0, -12, 0] }}
+          animate={{ y: [0, -10, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-32 right-16 hidden xl:block"
+          className="absolute top-28 right-16 hidden xl:block"
         >
-          <div className="w-14 h-14 rounded-2xl bg-white dark:bg-ink-900/80 border border-violet-500/20 shadow-xl shadow-violet-500/5 flex items-center justify-center text-violet-500">
-            <Cpu size={24} className="animate-pulse" />
+          <div className="w-14 h-14 rounded-xl bg-white dark:bg-ink-900 text-violet-600 dark:text-violet-400 flex items-center justify-center neo-card">
+            <Cpu size={24} />
           </div>
         </motion.div>
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-          className="absolute bottom-40 right-32 hidden xl:block"
+          className="absolute bottom-32 right-28 hidden xl:block"
         >
-          <div className="w-12 h-12 rounded-xl bg-white dark:bg-ink-900/80 border border-emerald-500/20 shadow-xl shadow-emerald-500/5 flex items-center justify-center text-emerald-500">
+          <div className="w-12 h-12 rounded-xl bg-white dark:bg-ink-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center neo-card">
             <ShieldCheck size={20} />
           </div>
         </motion.div>
         <motion.div
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-          className="absolute top-1/2 left-20 hidden xl:block"
+          className="absolute top-1/2 left-16 hidden xl:block"
         >
-          <div className="w-11 h-11 rounded-xl bg-white dark:bg-ink-900/80 border border-cyan-500/20 shadow-xl shadow-cyan-500/5 flex items-center justify-center text-cyan-500">
+          <div className="w-11 h-11 rounded-xl bg-white dark:bg-ink-900 text-cyan-600 dark:text-cyan-400 flex items-center justify-center neo-card">
             <Database size={18} />
           </div>
         </motion.div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16">
           {/* Badge */}
           <motion.div custom={0} variants={fadeUp} initial={false} animate="show">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[11px] sm:text-[12px] font-semibold tracking-wide mb-8 shadow-sm hover:bg-indigo-100/70 dark:hover:bg-indigo-950/60 transition-colors"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] sm:text-[12px] font-mono font-semibold tracking-wide mb-8 neo-btn"
             >
               <div className="w-5 h-5 rounded-full overflow-hidden border border-indigo-200 dark:border-indigo-500/30 flex-shrink-0">
                 <img src="/my-photo.png" alt="Mohamed Mydeen Shahabudeen M" className="w-full h-full object-cover" />
@@ -144,14 +131,14 @@ const Home: React.FC = () => {
           >
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[14px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-100 transition-all duration-200 shadow-lg shadow-slate-900/20 dark:shadow-black/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[14px] font-semibold neo-btn"
             >
               Start Reading
               <ArrowRight size={14} />
             </Link>
             <Link
               to="/newsletter"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-white/5 transition-all duration-200"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white dark:bg-ink-900 text-slate-900 dark:text-white text-[14px] font-semibold neo-btn"
             >
               Subscribe to Newsletter
             </Link>
@@ -160,7 +147,7 @@ const Home: React.FC = () => {
           {/* Stats row */}
           <motion.div
             custom={4} variants={fadeUp} initial={false} animate="show"
-            className="flex flex-wrap gap-8 mt-14 pt-8 border-t border-slate-100 dark:border-white/10"
+            className="flex flex-wrap gap-8 mt-14 pt-8 border-t-2 border-slate-900/15 dark:border-white/15"
           >
             {[
               { value: `${articles.length}+`, label: 'Articles Published' },
@@ -177,7 +164,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── Featured Articles ──────────────────────────────────── */}
-      <section className="py-20 bg-slate-50/50 dark:bg-ink-950/50 border-t border-slate-100 dark:border-white/5">
+      <section className="py-20 bg-slate-50 dark:bg-ink-950/60 border-b-2 border-slate-900 dark:border-white/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between mb-10">
             <div>
@@ -205,7 +192,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── Latest Articles ────────────────────────────────────── */}
-      <section className="py-20">
+      <section className="py-20 neo-grid-bg">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             {/* Latest list */}
@@ -224,7 +211,7 @@ const Home: React.FC = () => {
               </div>
               <Link
                 to="/blog"
-                className="inline-flex items-center gap-2 mt-8 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/20 text-[13px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-all"
+                className="inline-flex items-center gap-2 mt-8 px-5 py-2.5 rounded-lg bg-white dark:bg-ink-900 text-[13px] font-semibold text-slate-900 dark:text-white neo-btn"
               >
                 View all articles <ArrowRight size={13} />
               </Link>
@@ -259,7 +246,7 @@ const Home: React.FC = () => {
                         href={a.url || `https://news.ycombinator.com/item?id=${a.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 border border-transparent hover:border-slate-100 dark:hover:border-white/5 transition-all duration-300"
+                        className="group flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
                       >
                         <span className="text-[10px] font-bold text-slate-300 dark:text-slate-700 mt-1 w-4 text-center flex-shrink-0">0{i + 1}</span>
                         <div>
@@ -281,7 +268,7 @@ const Home: React.FC = () => {
               </div>
 
               {/* Newsletter CTA */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/30 dark:to-violet-950/30 border border-indigo-100 dark:border-indigo-500/20">
+              <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/40 dark:to-violet-950/40 neo-card">
                 <div className="flex items-center gap-2 mb-2">
                   <Zap size={14} className="text-indigo-500" />
                   <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Newsletter</span>

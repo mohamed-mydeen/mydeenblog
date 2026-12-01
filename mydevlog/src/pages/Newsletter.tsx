@@ -45,7 +45,7 @@ const Newsletter: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16"
         >
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center mx-auto mb-6 shadow-xl shadow-indigo-200/50 dark:shadow-indigo-900/30">
+          <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center mx-auto mb-6 neo-card">
             <Mail size={28} className="text-white" />
           </div>
           <p className="text-[11px] font-bold text-indigo-500 uppercase tracking-widest mb-3">Newsletter</p>
@@ -67,7 +67,7 @@ const Newsletter: React.FC = () => {
           {PERKS.map((perk) => (
             <div
               key={perk.text}
-              className="flex items-center gap-3 p-4 rounded-xl border border-slate-200/60 dark:border-white/10 bg-slate-50 dark:bg-ink-900"
+              className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 dark:bg-ink-900 neo-card"
             >
               <span className="text-xl flex-shrink-0">{perk.icon}</span>
               <p className="text-[13px] text-slate-700 dark:text-slate-300 font-medium">{perk.text}</p>
@@ -80,7 +80,7 @@ const Newsletter: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="p-8 rounded-2xl border border-slate-200/60 dark:border-white/10 bg-white dark:bg-ink-900 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+          className="p-8 rounded-xl bg-white dark:bg-ink-900 neo-card"
         >
           {status === 'subscribed' ? (
             <div className="text-center py-8">

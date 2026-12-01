@@ -136,7 +136,7 @@ const News: React.FC = () => {
             <button
               onClick={() => fetchTechNews(true)}
               disabled={loading || refreshing}
-              className="inline-flex items-center justify-center gap-2 w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 w-10 h-10 rounded-lg bg-white dark:bg-ink-900 text-slate-700 dark:text-slate-300 neo-btn disabled:opacity-50"
               aria-label="Refresh news"
             >
               <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
@@ -189,9 +189,7 @@ const News: React.FC = () => {
                     href={item.url || `https://news.ycombinator.com/item?id=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block p-6 rounded-2xl bg-white dark:bg-ink-900/50 border border-slate-100 dark:border-white/5
-                               hover:bg-slate-50/50 dark:hover:bg-ink-900/80 shadow-[0_2px_12px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.04)]
-                               transition-all duration-300"
+                    className="group block p-6 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <div className="flex items-start gap-4 justify-between">
                       <div className="space-y-2.5">

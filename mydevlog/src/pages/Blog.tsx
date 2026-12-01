@@ -82,7 +82,7 @@ const Blog: React.FC = () => {
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search articles by title, topic, or tag..."
-              className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 text-[14px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-300 dark:focus:border-indigo-500/50 transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-slate-900 dark:border-white/25 bg-white dark:bg-ink-900 text-[14px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 shadow-[3px_3px_0_#0f172a] dark:shadow-[3px_3px_0_rgba(255,255,255,0.16)] transition-all"
             />
             {query && (
               <button onClick={() => setQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
@@ -97,10 +97,10 @@ const Blog: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-lg text-[12px] font-semibold neo-btn ${
                   activeCategory === cat
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                    : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/20'
+                    : 'bg-white dark:bg-ink-900 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 {cat}

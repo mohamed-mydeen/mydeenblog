@@ -69,6 +69,46 @@
   .noise {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
   }
+  .neo-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dark .neo-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .neo-card {
+    border: 2px solid #0f172a;
+    box-shadow: 4px 4px 0 #0f172a;
+  }
+  .dark .neo-card {
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.14);
+  }
+  .neo-btn {
+    border: 2px solid #0f172a;
+    box-shadow: 3px 3px 0 #0f172a;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .neo-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #0f172a;
+  }
+  .neo-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #0f172a;
+  }
+  .dark .neo-btn {
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.18);
+  }
+  .dark .neo-btn:hover {
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.25);
+  }
 }
 
 /* ── Prose overrides ──────────────────────────────────────── */

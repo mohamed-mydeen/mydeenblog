@@ -37,19 +37,14 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = false, in
         transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
         className="group relative"
       >
-        {/* Soft atmospheric background glow on hover */}
-        <div className={`absolute -inset-2 rounded-[28px] bg-gradient-to-r ${article.coverGradient} opacity-0 blur-xl transition-all duration-500 group-hover:opacity-[0.06] dark:group-hover:opacity-[0.12]`} />
-
         <Link
           to={`/article/${article.slug}`}
-          className={`relative block h-full rounded-2xl bg-white dark:bg-ink-900/60 border border-slate-100 dark:border-white/5
-                     shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)]
-                     dark:hover:bg-ink-900/80 hover:-translate-y-1 transition-all duration-500 overflow-hidden`}
+          className="relative block h-full rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden"
         >
-          {/* Subtle colored top line glow, not solid bar */}
-          <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${article.coverGradient} opacity-50 dark:opacity-30`} />
+          {/* Crisp accent top bar */}
+          <div className={`h-1.5 bg-gradient-to-r ${article.coverGradient}`} />
 
-          <div className="p-8 flex flex-col h-full justify-between">
+          <div className="p-6 sm:p-7 flex flex-col h-full justify-between">
             <div>
               {/* Category + Indicator */}
               <div className="flex items-center justify-between mb-6">
@@ -81,15 +76,15 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = false, in
               {/* Custom refined tags */}
               <div className="flex flex-wrap gap-1.5 mb-6">
                 {article.tags.slice(0, 3).map(tag => (
-                  <span key={tag} className="text-[10px] font-medium px-2.5 py-1 rounded-md bg-slate-50 dark:bg-white/5 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-white/5 transition-colors">
+                  <span key={tag} className="text-[10px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 transition-colors">
                     #{tag}
                   </span>
                 ))}
               </div>
 
               {/* Meta information bar */}
-              <div className="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-white/5">
-                <div className="flex items-center gap-4 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              <div className="flex items-center justify-between pt-5 border-t border-slate-900/15 dark:border-white/15">
+                <div className="flex items-center gap-4 text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <Clock size={12} />
                     <span>{article.readingTime} min read</span>
@@ -97,7 +92,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = false, in
                   <span>·</span>
                   <span>{formattedDate}</span>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 flex items-center justify-center text-slate-400 group-hover:text-indigo-500 group-hover:bg-indigo-500/10 group-hover:border-indigo-500/20 group-hover:translate-x-1 transition-all duration-300">
+                <div className="w-8 h-8 rounded-lg bg-slate-50 dark:bg-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white neo-btn">
                   <ArrowRight size={14} />
                 </div>
               </div>
@@ -119,24 +114,24 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = false, in
     >
       <Link
         to={`/article/${article.slug}`}
-        className="flex gap-5 py-6 border-b border-slate-100 dark:border-white/5 hover:bg-slate-50/50 dark:hover:bg-white/2 -mx-4 px-4 rounded-xl transition-all duration-300"
+        className="flex items-center gap-4 p-4 mb-3 rounded-xl bg-white dark:bg-ink-900 neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
       >
-        <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center text-xl group-hover:scale-105 transition-transform duration-300`}>
+        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-900/20 dark:border-white/20 flex items-center justify-center text-xl">
           {article.icon}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1.5">
+          <div className="flex items-center gap-2 mb-1">
             <span className={`w-1.5 h-1.5 rounded-full ${colors.dot}`} />
-            <span className={`text-[10px] font-bold tracking-wider uppercase ${colors.text}`}>{article.category}</span>
+            <span className={`text-[10px] font-mono font-bold tracking-wider uppercase ${colors.text}`}>{article.category}</span>
           </div>
-          <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300 mb-1.5">
+          <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200 mb-1">
             {article.title}
           </h3>
-          <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+          <p className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
             {formattedDate} · {article.readingTime} min read
           </p>
         </div>
-        <div className="flex items-center justify-center w-8 h-8 rounded-full border border-transparent group-hover:border-slate-100 dark:group-hover:border-white/5 text-slate-300 dark:text-slate-700 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all duration-300">
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 dark:bg-white/10 text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white neo-btn shrink-0">
           <ArrowRight size={14} />
         </div>
       </Link>

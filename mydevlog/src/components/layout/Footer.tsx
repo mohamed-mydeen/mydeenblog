@@ -24,7 +24,7 @@ const LINKS = {
 };
 
 const Footer: React.FC = () => (
-  <footer className="border-t border-slate-200/60 dark:border-white/10 bg-slate-50 dark:bg-ink-950/80">
+  <footer className="border-t-2 border-slate-900 dark:border-white/20 bg-slate-50 dark:bg-ink-950">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
         {/* Brand */}
@@ -57,7 +57,7 @@ const Footer: React.FC = () => (
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={label}
-                className="w-9 h-9 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 hover:bg-white dark:hover:bg-white/5 transition-all duration-200"
+                className="w-9 h-9 rounded-lg bg-white dark:bg-ink-900 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white neo-btn"
               >
                 <Icon size={15} />
               </a>
